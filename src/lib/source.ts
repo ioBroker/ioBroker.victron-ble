@@ -3,7 +3,8 @@
 // share one controller between several adapters. Both offer the same
 // subscribe/unsubscribe interface, so decoding and states do not care.
 
-import { EXIT_CODES, type AdapterInstance } from '@iobroker/adapter-core';
+// Types only: loading adapter-core needs js-controller, which the unit tests do not have.
+import type { AdapterInstance } from '@iobroker/adapter-core';
 import { BleGatewayClient } from './ble-gateway-client';
 import { readHciAdapters, resolveHciId } from './controllers';
 import { BleScanner, type Advertisement } from './scanner';
@@ -69,11 +70,13 @@ export class DirectSource implements BleSource {
      * @param adapter the adapter instance (log, timers, restart)
      * @param controller configured controller: MAC address or hciX index
      * @param onConnection called with true while the scan runs, false when it stops or the controller is lost
+     * @param restartAdapter restarts the adapter process (noble cannot open a controller twice in a process)
      */
     public constructor(
         private readonly adapter: AdapterInstance,
         private readonly controller: string | number | undefined,
         private readonly onConnection: (connected: boolean) => void,
+        private readonly restartAdapter: (reason: string) => void,
     ) {}
 
     public describe(): string {
@@ -243,7 +246,7 @@ export class DirectSource implements BleSource {
             return;
         }
         this.adapter.log.error(`Bluetooth ${reason} — restarting the adapter to open it again`);
-        this.adapter.terminate(`Bluetooth ${reason}`, EXIT_CODES.START_IMMEDIATELY_AFTER_STOP);
+        this.restartAdapter(`Bluetooth ${reason}`);
     }
 }
 

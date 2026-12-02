@@ -5,7 +5,6 @@
 // subscribe/unsubscribe interface, so decoding and states do not care.
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.GatewaySource = exports.DirectSource = void 0;
-const adapter_core_1 = require("@iobroker/adapter-core");
 const ble_gateway_client_1 = require("./ble-gateway-client");
 const controllers_1 = require("./controllers");
 const scanner_1 = require("./scanner");
@@ -20,6 +19,7 @@ class DirectSource {
     adapter;
     controller;
     onConnection;
+    restartAdapter;
     noble = null;
     scanner = null;
     hci = -1;
@@ -36,11 +36,13 @@ class DirectSource {
      * @param adapter the adapter instance (log, timers, restart)
      * @param controller configured controller: MAC address or hciX index
      * @param onConnection called with true while the scan runs, false when it stops or the controller is lost
+     * @param restartAdapter restarts the adapter process (noble cannot open a controller twice in a process)
      */
-    constructor(adapter, controller, onConnection) {
+    constructor(adapter, controller, onConnection, restartAdapter) {
         this.adapter = adapter;
         this.controller = controller;
         this.onConnection = onConnection;
+        this.restartAdapter = restartAdapter;
     }
     describe() {
         return this.hci >= 0 ? `Bluetooth controller hci${this.hci}` : 'own Bluetooth controller';
@@ -192,7 +194,7 @@ class DirectSource {
             return;
         }
         this.adapter.log.error(`Bluetooth ${reason} — restarting the adapter to open it again`);
-        this.adapter.terminate(`Bluetooth ${reason}`, adapter_core_1.EXIT_CODES.START_IMMEDIATELY_AFTER_STOP);
+        this.restartAdapter(`Bluetooth ${reason}`);
     }
 }
 exports.DirectSource = DirectSource;

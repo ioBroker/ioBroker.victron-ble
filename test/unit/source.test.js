@@ -16,7 +16,6 @@ function fakeAdapter() {
         clearTimeout: noop,
         setInterval: noop,
         clearInterval: noop,
-        terminate: noop,
     };
 }
 
@@ -28,7 +27,12 @@ function advertisement(address, companyId) {
 }
 
 function sourceWith(subscriptions) {
-    const source = new DirectSource(fakeAdapter(), '', () => undefined);
+    const source = new DirectSource(
+        fakeAdapter(),
+        '',
+        () => undefined,
+        () => undefined,
+    );
     const received = {};
     for (const [id, filter] of Object.entries(subscriptions)) {
         received[id] = [];

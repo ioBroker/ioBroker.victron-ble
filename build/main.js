@@ -46,7 +46,7 @@ class VictronBleAdapter extends adapter_core_1.Adapter {
             this.source = new source_1.GatewaySource(this, gateway, onConnection);
         }
         else {
-            this.source = new source_1.DirectSource(this, this.config.hciDevice, onConnection);
+            this.source = new source_1.DirectSource(this, this.config.hciDevice, onConnection, reason => this.terminate(reason, adapter_core_1.EXIT_CODES.START_IMMEDIATELY_AFTER_STOP));
         }
         if (!this.devices.size) {
             this.log.info('No Victron device configured. Search for devices in the settings of the instance.');

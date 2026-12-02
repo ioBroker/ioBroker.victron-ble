@@ -1,4 +1,4 @@
-import { type AdapterInstance } from '@iobroker/adapter-core';
+import type { AdapterInstance } from '@iobroker/adapter-core';
 import { BleGatewayClient } from './ble-gateway-client';
 export interface SourcePacket {
     /** Lowercase MAC "aa:bb:cc:dd:ee:ff" */
@@ -28,6 +28,7 @@ export declare class DirectSource implements BleSource {
     private readonly adapter;
     private readonly controller;
     private readonly onConnection;
+    private readonly restartAdapter;
     private noble;
     private scanner;
     private hci;
@@ -44,8 +45,9 @@ export declare class DirectSource implements BleSource {
      * @param adapter the adapter instance (log, timers, restart)
      * @param controller configured controller: MAC address or hciX index
      * @param onConnection called with true while the scan runs, false when it stops or the controller is lost
+     * @param restartAdapter restarts the adapter process (noble cannot open a controller twice in a process)
      */
-    constructor(adapter: AdapterInstance, controller: string | number | undefined, onConnection: (connected: boolean) => void);
+    constructor(adapter: AdapterInstance, controller: string | number | undefined, onConnection: (connected: boolean) => void, restartAdapter: (reason: string) => void);
     describe(): string;
     isAvailable(): boolean;
     subscribe(id: string, filter: SourceFilter, handler: PacketHandler): Promise<void>;

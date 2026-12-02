@@ -4,7 +4,7 @@
 // come from an own Bluetooth controller of the host or from the ble-gateway
 // adapter (see lib/source.ts).
 
-import { Adapter, type AdapterOptions } from '@iobroker/adapter-core';
+import { Adapter, EXIT_CODES, type AdapterOptions } from '@iobroker/adapter-core';
 import { listHciAdapters } from './lib/controllers';
 import { type BleSource, DirectSource, GatewaySource, type SourcePacket } from './lib/source';
 import { bluetoothControllerUsers, usedBySuffix } from './lib/used-resources';
@@ -111,7 +111,9 @@ class VictronBleAdapter extends Adapter {
             const gateway = String(this.config.gatewayInstance || 'ble-gateway.0').replace(/^system\.adapter\./, '');
             this.source = new GatewaySource(this, gateway, onConnection);
         } else {
-            this.source = new DirectSource(this, this.config.hciDevice, onConnection);
+            this.source = new DirectSource(this, this.config.hciDevice, onConnection, reason =>
+                this.terminate(reason, EXIT_CODES.START_IMMEDIATELY_AFTER_STOP),
+            );
         }
 
         if (!this.devices.size) {
