@@ -1,0 +1,20 @@
+{
+    "Enable \"Instant readout via Bluetooth\" in VictronConnect for every device. The encryption key is shown there under product info → instant readout details.": "Enable \"Instant readout via Bluetooth\" in VictronConnect for every device. The encryption key is shown there under product info → instant readout details.",
+    "Bluetooth source": "Bluetooth source",
+    "Own controller: this adapter opens a Bluetooth controller of the host. ble-gateway: shares one controller between several adapters.": "Own controller: this adapter opens a Bluetooth controller of the host. ble-gateway: shares one controller between several adapters.",
+    "Own Bluetooth controller": "Own Bluetooth controller",
+    "Via ble-gateway": "Via ble-gateway",
+    "Bluetooth controller": "Bluetooth controller",
+    "Selected by its MAC address, which stays the same across reboots (hciX numbers can change). The instance must be running to list the controllers.": "Selected by its MAC address, which stays the same across reboots (hciX numbers can change). The instance must be running to list the controllers.",
+    "BLE gateway instance": "BLE gateway instance",
+    "Instance of ble-gateway that receives the Bluetooth advertisements.": "Instance of ble-gateway that receives the Bluetooth advertisements.",
+    "Update interval (s)": "Update interval (s)",
+    "How often the states are updated. Only changed values are written.": "How often the states are updated. Only changed values are written.",
+    "Search for Victron devices": "Search for Victron devices",
+    "Listens for 10 seconds and adds the Victron devices found to the table. The instance must be running.": "Listens for 10 seconds and adds the Victron devices found to the table. The instance must be running.",
+    "Devices": "Devices",
+    "Enabled": "Enabled",
+    "Name": "Name",
+    "MAC address": "MAC address",
+    "Encryption key": "Encryption key"
+}

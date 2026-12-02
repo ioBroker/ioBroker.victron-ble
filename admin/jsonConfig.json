@@ -1,0 +1,132 @@
+{
+    "i18n": true,
+    "type": "panel",
+    "items": {
+        "_help": {
+            "type": "staticText",
+            "text": "Enable \"Instant readout via Bluetooth\" in VictronConnect for every device. The encryption key is shown there under product info → instant readout details.",
+            "xs": 12,
+            "sm": 12,
+            "md": 12,
+            "lg": 12,
+            "xl": 12
+        },
+        "source": {
+            "newLine": true,
+            "type": "select",
+            "default": "direct",
+            "label": "Bluetooth source",
+            "help": "Own controller: this adapter opens a Bluetooth controller of the host. ble-gateway: shares one controller between several adapters.",
+            "options": [
+                {
+                    "value": "direct",
+                    "label": "Own Bluetooth controller"
+                },
+                {
+                    "value": "gateway",
+                    "label": "Via ble-gateway"
+                }
+            ],
+            "xs": 12,
+            "sm": 6,
+            "md": 4,
+            "lg": 4,
+            "xl": 4
+        },
+        "hciDevice": {
+            "type": "selectSendTo",
+            "command": "listHciAdapters",
+            "manual": true,
+            "default": "",
+            "hidden": "data.source === 'gateway'",
+            "label": "Bluetooth controller",
+            "help": "Selected by its MAC address, which stays the same across reboots (hciX numbers can change). The instance must be running to list the controllers.",
+            "xs": 12,
+            "sm": 6,
+            "md": 4,
+            "lg": 4,
+            "xl": 4
+        },
+        "gatewayInstance": {
+            "type": "instance",
+            "adapter": "ble-gateway",
+            "default": "ble-gateway.0",
+            "label": "BLE gateway instance",
+            "help": "Instance of ble-gateway that receives the Bluetooth advertisements.",
+            "xs": 12,
+            "sm": 6,
+            "md": 4,
+            "lg": 4,
+            "xl": 4,
+            "hidden": "data.source !== 'gateway'"
+        },
+        "updateInterval": {
+            "newLine": true,
+            "type": "number",
+            "min": 1,
+            "max": 3600,
+            "default": 5,
+            "label": "Update interval (s)",
+            "help": "How often the states are updated. Only changed values are written.",
+            "xs": 12,
+            "sm": 6,
+            "md": 4,
+            "lg": 4,
+            "xl": 4
+        },
+        "_search": {
+            "newLine": true,
+            "type": "sendTo",
+            "command": "discover",
+            "jsonData": "{\"devices\": ${JSON.stringify(data.devices || [])}, \"durationMs\": 10000}",
+            "useNative": true,
+            "showProcess": true,
+            "timeout": 30000,
+            "variant": "contained",
+            "label": "Search for Victron devices",
+            "help": "Listens for 10 seconds and adds the Victron devices found to the table. The instance must be running.",
+            "xs": 12,
+            "sm": 12,
+            "md": 6,
+            "lg": 4,
+            "xl": 4
+        },
+        "devices": {
+            "newLine": true,
+            "type": "table",
+            "label": "Devices",
+            "xs": 12,
+            "sm": 12,
+            "md": 12,
+            "lg": 12,
+            "xl": 12,
+            "items": [
+                {
+                    "type": "checkbox",
+                    "attr": "enabled",
+                    "title": "Enabled",
+                    "width": "10%",
+                    "default": true
+                },
+                {
+                    "type": "text",
+                    "attr": "name",
+                    "title": "Name",
+                    "width": "25%"
+                },
+                {
+                    "type": "text",
+                    "attr": "mac",
+                    "title": "MAC address",
+                    "width": "25%"
+                },
+                {
+                    "type": "text",
+                    "attr": "key",
+                    "title": "Encryption key",
+                    "width": "40%"
+                }
+            ]
+        }
+    }
+}

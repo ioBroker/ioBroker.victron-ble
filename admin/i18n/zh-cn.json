@@ -1,0 +1,20 @@
+{
+    "Enable \"Instant readout via Bluetooth\" in VictronConnect for every device. The encryption key is shown there under product info → instant readout details.": "在 VictronConnect 中为每台设备启用 \"Instant readout via Bluetooth\"。加密密钥显示在产品信息 → instant readout details 中。",
+    "Bluetooth source": "蓝牙来源",
+    "Own controller: this adapter opens a Bluetooth controller of the host. ble-gateway: shares one controller between several adapters.": "自带控制器：本适配器直接打开主机的蓝牙控制器。ble-gateway：多个适配器共用一个控制器。",
+    "Own Bluetooth controller": "自带蓝牙控制器",
+    "Via ble-gateway": "通过 ble-gateway",
+    "Bluetooth controller": "蓝牙控制器",
+    "Selected by its MAC address, which stays the same across reboots (hciX numbers can change). The instance must be running to list the controllers.": "按 MAC 地址选择，重启后保持不变（hciX 编号可能变化）。实例必须运行才能列出控制器。",
+    "BLE gateway instance": "BLE 网关实例",
+    "Instance of ble-gateway that receives the Bluetooth advertisements.": "接收蓝牙广播的 ble-gateway 实例。",
+    "Update interval (s)": "更新间隔（秒）",
+    "How often the states are updated. Only changed values are written.": "状态的更新频率。只写入发生变化的值。",
+    "Search for Victron devices": "搜索 Victron 设备",
+    "Listens for 10 seconds and adds the Victron devices found to the table. The instance must be running.": "监听 10 秒，并将找到的 Victron 设备添加到表格中。实例必须正在运行。",
+    "Devices": "设备",
+    "Enabled": "启用",
+    "Name": "名称",
+    "MAC address": "MAC 地址",
+    "Encryption key": "加密密钥"
+}

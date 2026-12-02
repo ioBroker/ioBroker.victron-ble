@@ -1,0 +1,65 @@
+{
+  "name": "iobroker.victron-ble",
+  "version": "0.0.1",
+  "description": "Reads the live values of Victron devices (Instant Readout via Bluetooth) through the ble-gateway adapter",
+  "author": {
+    "name": "bluefox",
+    "email": "dogafox@gmail.com"
+  },
+  "homepage": "https://github.com/ioBroker/ioBroker.victron-ble",
+  "license": "MIT",
+  "keywords": [
+    "ioBroker",
+    "victron",
+    "ble",
+    "bluetooth",
+    "instant readout",
+    "smartsolar",
+    "smartshunt",
+    "mppt"
+  ],
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ioBroker/ioBroker.victron-ble"
+  },
+  "dependencies": {
+    "@iobroker/adapter-core": "^3.4.3",
+    "@stoprocent/noble": "^2.8.0"
+  },
+  "devDependencies": {
+    "@alcalzone/release-script": "^5.2.1",
+    "@alcalzone/release-script-plugin-iobroker": "^5.2.0",
+    "@alcalzone/release-script-plugin-license": "^5.2.2",
+    "@iobroker/eslint-config": "^2.3.4",
+    "@iobroker/testing": "^6.3.4",
+    "@types/node": "^22.20.5",
+    "typescript": "~6.0.3"
+  },
+  "main": "build/main.js",
+  "files": [
+    "admin/",
+    "build/",
+    "io-package.json",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "npm run test:unit && npm run test:package",
+    "test:unit": "mocha \"test/unit/**/*.test.js\" --exit",
+    "test:package": "mocha test/package.test.js --exit",
+    "test:integration": "mocha test/integration.test.js --exit",
+    "lint": "eslint -c eslint.config.mjs",
+    "build": "tsc -p tsconfig.build.json",
+    "update-packages": "npx -y npm-check-updates --upgrade",
+    "release": "release-script",
+    "release-patch": "release-script patch --yes --no-update-lockfile",
+    "release-minor": "release-script minor --yes --no-update-lockfile",
+    "release-major": "release-script major --yes --no-update-lockfile"
+  },
+  "bugs": {
+    "url": "https://github.com/ioBroker/ioBroker.victron-ble/issues"
+  },
+  "readmeFilename": "README.md"
+}

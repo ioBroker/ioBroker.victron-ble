@@ -1,0 +1,26 @@
+# Dependabot will run on day 13 of each month at 01:51 (Europe/Berlin timezone)
+version: 2
+updates:
+
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "cron"
+      timezone: "Europe/Berlin"
+      cronjob: "51 1 13 * *"
+    open-pull-requests-limit: 15
+    cooldown:
+      default-days: 7
+    versioning-strategy: "increase"
+    ignore:
+      # @types/node must match the oldest supported Node.js version
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "cron"
+      timezone: "Europe/Berlin"
+      cronjob: "51 1 13 * *"
+    open-pull-requests-limit: 15

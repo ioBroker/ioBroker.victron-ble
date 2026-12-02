@@ -1,0 +1,20 @@
+{
+    "Enable \"Instant readout via Bluetooth\" in VictronConnect for every device. The encryption key is shown there under product info → instant readout details.": "Ative \"Instant readout via Bluetooth\" no VictronConnect para cada dispositivo. A chave de encriptação é mostrada lá em informações do produto → instant readout details.",
+    "Bluetooth source": "Fonte Bluetooth",
+    "Own controller: this adapter opens a Bluetooth controller of the host. ble-gateway: shares one controller between several adapters.": "Controlador próprio: este adaptador abre um controlador Bluetooth do host. ble-gateway: partilha um controlador entre vários adaptadores.",
+    "Own Bluetooth controller": "Controlador Bluetooth próprio",
+    "Via ble-gateway": "Através do ble-gateway",
+    "Bluetooth controller": "Controlador Bluetooth",
+    "Selected by its MAC address, which stays the same across reboots (hciX numbers can change). The instance must be running to list the controllers.": "Selecionado pelo endereço MAC, que se mantém após reinícios (os números hciX podem mudar). A instância tem de estar em execução para listar os controladores.",
+    "BLE gateway instance": "Instância do gateway BLE",
+    "Instance of ble-gateway that receives the Bluetooth advertisements.": "Instância do ble-gateway que recebe os anúncios Bluetooth.",
+    "Update interval (s)": "Intervalo de atualização (s)",
+    "How often the states are updated. Only changed values are written.": "Com que frequência os estados são atualizados. Apenas os valores alterados são escritos.",
+    "Search for Victron devices": "Procurar dispositivos Victron",
+    "Listens for 10 seconds and adds the Victron devices found to the table. The instance must be running.": "Escuta durante 10 segundos e adiciona à tabela os dispositivos Victron encontrados. A instância tem de estar em execução.",
+    "Devices": "Dispositivos",
+    "Enabled": "Ativo",
+    "Name": "Nome",
+    "MAC address": "Endereço MAC",
+    "Encryption key": "Chave de encriptação"
+}

@@ -1,0 +1,20 @@
+{
+    "Enable \"Instant readout via Bluetooth\" in VictronConnect for every device. The encryption key is shown there under product info → instant readout details.": "Activez « Instant readout via Bluetooth » dans VictronConnect pour chaque appareil. La clé de chiffrement y est affichée sous informations produit → instant readout details.",
+    "Bluetooth source": "Source Bluetooth",
+    "Own controller: this adapter opens a Bluetooth controller of the host. ble-gateway: shares one controller between several adapters.": "Contrôleur propre : cet adaptateur ouvre un contrôleur Bluetooth de l'hôte. ble-gateway : partage un contrôleur entre plusieurs adaptateurs.",
+    "Own Bluetooth controller": "Contrôleur Bluetooth propre",
+    "Via ble-gateway": "Via ble-gateway",
+    "Bluetooth controller": "Contrôleur Bluetooth",
+    "Selected by its MAC address, which stays the same across reboots (hciX numbers can change). The instance must be running to list the controllers.": "Choisi par son adresse MAC, qui reste la même après un redémarrage (les numéros hciX peuvent changer). L'instance doit être en marche pour lister les contrôleurs.",
+    "BLE gateway instance": "Instance de la passerelle BLE",
+    "Instance of ble-gateway that receives the Bluetooth advertisements.": "Instance de ble-gateway qui reçoit les annonces Bluetooth.",
+    "Update interval (s)": "Intervalle de mise à jour (s)",
+    "How often the states are updated. Only changed values are written.": "Fréquence de mise à jour des états. Seules les valeurs modifiées sont écrites.",
+    "Search for Victron devices": "Rechercher des appareils Victron",
+    "Listens for 10 seconds and adds the Victron devices found to the table. The instance must be running.": "Écoute pendant 10 secondes et ajoute au tableau les appareils Victron trouvés. L'instance doit être en cours d'exécution.",
+    "Devices": "Appareils",
+    "Enabled": "Actif",
+    "Name": "Nom",
+    "MAC address": "Adresse MAC",
+    "Encryption key": "Clé de chiffrement"
+}

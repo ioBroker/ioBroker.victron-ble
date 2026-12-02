@@ -1,0 +1,20 @@
+{
+    "Enable \"Instant readout via Bluetooth\" in VictronConnect for every device. The encryption key is shown there under product info → instant readout details.": "Active \"Instant readout via Bluetooth\" en VictronConnect para cada dispositivo. La clave de cifrado se muestra allí en información del producto → instant readout details.",
+    "Bluetooth source": "Fuente Bluetooth",
+    "Own controller: this adapter opens a Bluetooth controller of the host. ble-gateway: shares one controller between several adapters.": "Controlador propio: este adaptador abre un controlador Bluetooth del host. ble-gateway: comparte un controlador entre varios adaptadores.",
+    "Own Bluetooth controller": "Controlador Bluetooth propio",
+    "Via ble-gateway": "A través de ble-gateway",
+    "Bluetooth controller": "Controlador Bluetooth",
+    "Selected by its MAC address, which stays the same across reboots (hciX numbers can change). The instance must be running to list the controllers.": "Se elige por su dirección MAC, que no cambia tras un reinicio (los números hciX pueden cambiar). La instancia debe estar en marcha para listar los controladores.",
+    "BLE gateway instance": "Instancia de la pasarela BLE",
+    "Instance of ble-gateway that receives the Bluetooth advertisements.": "Instancia de ble-gateway que recibe los anuncios Bluetooth.",
+    "Update interval (s)": "Intervalo de actualización (s)",
+    "How often the states are updated. Only changed values are written.": "Con qué frecuencia se actualizan los estados. Solo se escriben los valores que cambian.",
+    "Search for Victron devices": "Buscar dispositivos Victron",
+    "Listens for 10 seconds and adds the Victron devices found to the table. The instance must be running.": "Escucha durante 10 segundos y añade a la tabla los dispositivos Victron encontrados. La instancia debe estar en ejecución.",
+    "Devices": "Dispositivos",
+    "Enabled": "Activo",
+    "Name": "Nombre",
+    "MAC address": "Dirección MAC",
+    "Encryption key": "Clave de cifrado"
+}

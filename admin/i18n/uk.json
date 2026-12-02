@@ -1,0 +1,20 @@
+{
+    "Enable \"Instant readout via Bluetooth\" in VictronConnect for every device. The encryption key is shown there under product info → instant readout details.": "Увімкніть «Instant readout via Bluetooth» у VictronConnect для кожного пристрою. Ключ шифрування показано там у розділі інформації про продукт → instant readout details.",
+    "Bluetooth source": "Джерело Bluetooth",
+    "Own controller: this adapter opens a Bluetooth controller of the host. ble-gateway: shares one controller between several adapters.": "Власний контролер: адаптер сам відкриває Bluetooth-контролер хоста. ble-gateway: один контролер спільний для кількох адаптерів.",
+    "Own Bluetooth controller": "Власний Bluetooth-контролер",
+    "Via ble-gateway": "Через ble-gateway",
+    "Bluetooth controller": "Bluetooth-контролер",
+    "Selected by its MAC address, which stays the same across reboots (hciX numbers can change). The instance must be running to list the controllers.": "Вибирається за MAC-адресою, яка не змінюється після перезавантаження (номери hciX можуть змінюватися). Для списку контролерів екземпляр має бути запущений.",
+    "BLE gateway instance": "Екземпляр BLE-шлюзу",
+    "Instance of ble-gateway that receives the Bluetooth advertisements.": "Екземпляр ble-gateway, який приймає Bluetooth-оголошення.",
+    "Update interval (s)": "Інтервал оновлення (с)",
+    "How often the states are updated. Only changed values are written.": "Як часто оновлюються стани. Записуються лише змінені значення.",
+    "Search for Victron devices": "Шукати пристрої Victron",
+    "Listens for 10 seconds and adds the Victron devices found to the table. The instance must be running.": "Слухає 10 секунд і додає знайдені пристрої Victron до таблиці. Екземпляр має бути запущений.",
+    "Devices": "Пристрої",
+    "Enabled": "Увімкнено",
+    "Name": "Ім'я",
+    "MAC address": "MAC-адреса",
+    "Encryption key": "Ключ шифрування"
+}
