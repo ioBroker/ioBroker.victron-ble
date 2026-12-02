@@ -23,7 +23,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/ioBroker/ioBroker.victron-ble"
+    "url": "git+https://github.com/ioBroker/ioBroker.victron-ble.git"
   },
   "dependencies": {
     "@iobroker/adapter-core": "^3.4.3",
