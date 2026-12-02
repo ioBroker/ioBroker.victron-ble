@@ -35,6 +35,13 @@ or in a camper with a Raspberry Pi.
 
 Without a key the adapter only shows whether the device is received (`reachable`, `rssi`, `model`).
 
+## Device manager
+
+In the admin under *Devices* every configured device has a card with its reception, signal strength, alarm and its
+main values (state of charge, PV power, voltage, current, AC power, yield, temperature, as far as the device sends
+them). The details show all values. Devices can be searched and added there as well, and edited (name, key),
+switched off or deleted. Changes are saved in the settings of the instance, which then restarts.
+
 ## States
 
 Each device gets a folder named after its MAC address (without colons) with

@@ -5,7 +5,9 @@
 // adapter (see lib/source.ts).
 
 import { Adapter, EXIT_CODES, type AdapterOptions } from '@iobroker/adapter-core';
+import type { DeviceConfig, DiscoveredDevice, VictronBleConfig } from './lib/config';
 import { listHciAdapters } from './lib/controllers';
+import { VictronDeviceManagement } from './lib/DeviceManagement';
 import { type BleSource, DirectSource, GatewaySource, type SourcePacket } from './lib/source';
 import { bluetoothControllerUsers, usedBySuffix } from './lib/used-resources';
 import {
@@ -20,23 +22,6 @@ import {
     recordTypeName,
     type VictronValue,
 } from './lib/victron';
-
-interface DeviceConfig {
-    enabled?: boolean;
-    name?: string;
-    mac?: string;
-    key?: string;
-}
-
-interface VictronBleConfig {
-    /** "direct": own Bluetooth controller, "gateway": via ble-gateway */
-    source: 'direct' | 'gateway';
-    /** Controller for "direct": MAC address or hciX index */
-    hciDevice: string | number;
-    gatewayInstance: string;
-    updateInterval: number;
-    devices: DeviceConfig[];
-}
 
 interface Device {
     mac: string;
@@ -57,16 +42,10 @@ interface Device {
     // states whose object exists
     created: Set<string>;
     reachable: boolean | null;
+    // "productId:recordType" stored in the device object (for the icon of the device manager)
+    savedType?: string;
     warnedKey: boolean;
     warnedType: boolean;
-}
-
-interface DiscoveredDevice {
-    mac: string;
-    localName?: string;
-    productId: number;
-    recordType: number;
-    rssi: number;
 }
 
 const SUBSCRIPTION = 'victron';
@@ -83,6 +62,7 @@ class VictronBleAdapter extends Adapter {
     private timer: ioBroker.Interval | undefined;
     // collects all Victron devices while a discovery runs
     private discovered: Map<string, DiscoveredDevice> | null = null;
+    private deviceManagement: VictronDeviceManagement | null = null;
 
     public constructor(options: Partial<AdapterOptions> = {}) {
         super({
@@ -96,6 +76,8 @@ class VictronBleAdapter extends Adapter {
     }
 
     private async onReady(): Promise<void> {
+        // The device manager reads the configuration and the states, so it works without Bluetooth too
+        this.deviceManagement = new VictronDeviceManagement(this);
         await this.setStateAsync('info.connection', false, true);
         const seconds = Number(this.config.updateInterval);
         this.intervalMs = Number.isFinite(seconds) && seconds >= 1 ? Math.round(seconds * 1000) : 5000;
@@ -147,6 +129,7 @@ class VictronBleAdapter extends Adapter {
 
     private onUnload(cb: () => void): void {
         this.clearInterval(this.timer);
+        this.deviceManagement = null;
         const source = this.source;
         this.source = null;
         if (!source) {
@@ -184,7 +167,7 @@ class VictronBleAdapter extends Adapter {
             const key = normalizeKey(entry.key);
             this.devices.set(mac, {
                 mac,
-                id: mac.replace(/:/g, ''),
+                id: this.deviceObjectId(mac),
                 name: String(entry.name || '').trim() || mac,
                 key: key ? Buffer.from(key, 'hex') : null,
                 lastSeen: 0,
@@ -321,6 +304,13 @@ class VictronBleAdapter extends Adapter {
         if (device.productId !== undefined && device.recordType !== undefined) {
             values.model = productName(device.productId);
             values.deviceType = recordTypeName(device.recordType);
+            const type = `${device.productId}:${device.recordType}`;
+            if (type !== device.savedType) {
+                device.savedType = type;
+                await this.extendObjectAsync(device.id, {
+                    native: { productId: device.productId, recordType: device.recordType },
+                });
+            }
         }
         device.pending = null;
         for (const [key, value] of Object.entries(values)) {
@@ -342,6 +332,10 @@ class VictronBleAdapter extends Adapter {
     // ---- messages ---------------------------------------------------------
 
     private onMessage(obj: ioBroker.Message): void {
+        // `dm:*` commands are answered by the device manager, which listens on its own
+        if (!obj?.command || obj.command.startsWith('dm:')) {
+            return;
+        }
         if (this.gatewayClient()?.handleMessage(obj)) {
             return;
         }
@@ -365,10 +359,12 @@ class VictronBleAdapter extends Adapter {
     }
 
     /**
-     * Listen for all Victron devices for a while and return the device table
-     * with the new ones added (for the "search" button in the settings).
+     * Listen for all Victron devices for a while (search of the settings and of the device manager).
+     *
+     * @param durationMs how long to listen, 2 to 60 s
+     * @returns the devices found, strongest signal first
      */
-    private async discover(message: unknown): Promise<Record<string, unknown>> {
+    public async scanDevices(durationMs = DEFAULT_DISCOVERY_MS): Promise<DiscoveredDevice[]> {
         const source = this.source;
         if (!source) {
             throw new Error('The adapter is not ready yet');
@@ -376,11 +372,7 @@ class VictronBleAdapter extends Adapter {
         if (this.discovered) {
             throw new Error('A search is already running');
         }
-        const msg = (message && typeof message === 'object' ? message : {}) as {
-            devices?: DeviceConfig[];
-            durationMs?: number;
-        };
-        const duration = Math.min(Math.max(Number(msg.durationMs) || DEFAULT_DISCOVERY_MS, 2000), 60_000);
+        const duration = Math.min(Math.max(Number(durationMs) || DEFAULT_DISCOVERY_MS, 2000), 60_000);
         const found = new Map<string, DiscoveredDevice>();
         this.discovered = found;
         try {
@@ -405,7 +397,26 @@ class VictronBleAdapter extends Adapter {
             this.discovered = null;
             await source.unsubscribe(DISCOVERY).catch(() => undefined);
         }
+        const list = [...found.values()].sort((a, b) => b.rssi - a.rssi);
+        for (const d of list) {
+            this.log.info(
+                `Found ${d.mac}: ${productName(d.productId)} (${recordTypeName(d.recordType)})` +
+                    `${d.localName ? ` "${d.localName}"` : ''}, ${d.rssi} dBm`,
+            );
+        }
+        return list;
+    }
 
+    /**
+     * Listen for all Victron devices for a while and return the device table
+     * with the new ones added (for the "search" button in the settings).
+     */
+    private async discover(message: unknown): Promise<Record<string, unknown>> {
+        const msg = (message && typeof message === 'object' ? message : {}) as {
+            devices?: DeviceConfig[];
+            durationMs?: number;
+        };
+        const found = await this.scanDevices(msg.durationMs);
         const devices: DeviceConfig[] = Array.isArray(msg.devices)
             ? msg.devices
             : Array.isArray(this.config.devices)
@@ -413,11 +424,7 @@ class VictronBleAdapter extends Adapter {
               : [];
         const known = new Set(devices.map(d => normalizeMac(d?.mac)));
         let added = 0;
-        for (const d of [...found.values()].sort((a, b) => b.rssi - a.rssi)) {
-            this.log.info(
-                `Found ${d.mac}: ${productName(d.productId)} (${recordTypeName(d.recordType)})` +
-                    `${d.localName ? ` "${d.localName}"` : ''}, ${d.rssi} dBm`,
-            );
+        for (const d of found) {
             if (!known.has(d.mac)) {
                 devices.push({ enabled: true, name: d.localName || productName(d.productId), mac: d.mac, key: '' });
                 added++;
@@ -425,8 +432,39 @@ class VictronBleAdapter extends Adapter {
         }
         return {
             native: { devices },
-            result: `Found ${found.size} Victron device(s), ${added} new. Enter the encryption key of each new device.`,
+            result: `Found ${found.length} Victron device(s), ${added} new. Enter the encryption key of each new device.`,
         };
+    }
+
+    /**
+     * Object id of a device below the instance.
+     *
+     * @param mac MAC address "aa:bb:cc:dd:ee:ff"
+     * @returns the MAC without colons
+     */
+    public deviceObjectId(mac: string): string {
+        return mac.replace(/:/g, '');
+    }
+
+    /**
+     * Change the device table and save it. js-controller restarts the instance then.
+     *
+     * @param mutate gets a copy of the table and returns the new one
+     */
+    public async updateDevices(mutate: (devices: DeviceConfig[]) => DeviceConfig[]): Promise<void> {
+        const current = Array.isArray(this.config.devices) ? this.config.devices : [];
+        const devices = mutate(current.map(d => ({ ...d })));
+        this.config.devices = devices;
+        const objId = `system.adapter.${this.namespace}`;
+        const obj = await this.getForeignObjectAsync(objId);
+        if (!obj) {
+            throw new Error(`Instance object ${objId} not found`);
+        }
+        obj.native.devices = devices;
+        // Save after the answer reached the device manager: saving restarts the instance
+        this.setTimeout(() => {
+            this.setForeignObject(objId, obj, err => err && this.log.error(`Cannot save the configuration: ${err}`));
+        }, 500);
     }
 
     /** Bluetooth controllers of the host for the settings; controllers other instances use are marked. */
