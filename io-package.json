@@ -1,131 +1,144 @@
 {
-    "common": {
-        "name": "victron-ble",
-        "version": "0.1.0",
-        "news": {
-            "0.1.0": {
-                "en": "Initial release",
-                "de": "Erste Version",
-                "ru": "Первоначальный релиз",
-                "pt": "Versão inicial",
-                "nl": "Eerste uitgave",
-                "fr": "Première sortie",
-                "it": "Prima versione",
-                "es": "Versión inicial",
-                "pl": "Pierwsze wydanie",
-                "uk": "Початковий випуск",
-                "zh-cn": "初始版本"
-            }
-        },
-        "titleLang": {
-            "en": "Victron via Bluetooth",
-            "de": "Victron über Bluetooth",
-            "ru": "Victron через Bluetooth",
-            "pt": "Victron via Bluetooth",
-            "nl": "Victron via Bluetooth",
-            "fr": "Victron via Bluetooth",
-            "it": "Victron via Bluetooth",
-            "es": "Victron por Bluetooth",
-            "pl": "Victron przez Bluetooth",
-            "uk": "Victron через Bluetooth",
-            "zh-cn": "通过蓝牙连接 Victron"
-        },
-        "desc": {
-            "en": "Reads the live values of Victron devices (Instant Readout via Bluetooth), with an own Bluetooth controller or through the ble-gateway adapter",
-            "de": "Liest die Live-Werte von Victron-Geräten (Instant Readout über Bluetooth), mit einem eigenen Bluetooth-Controller oder über den Adapter ble-gateway",
-            "ru": "Считывает текущие значения устройств Victron (Instant Readout по Bluetooth) через собственный Bluetooth-контроллер или через адаптер ble-gateway",
-            "pt": "Lê os valores em tempo real de dispositivos Victron (Instant Readout via Bluetooth), com um controlador Bluetooth próprio ou através do adaptador ble-gateway",
-            "nl": "Leest de actuele waarden van Victron-apparaten (Instant Readout via Bluetooth), met een eigen Bluetooth-controller of via de adapter ble-gateway",
-            "fr": "Lit les valeurs en direct des appareils Victron (Instant Readout via Bluetooth), avec un contrôleur Bluetooth propre ou via l'adaptateur ble-gateway",
-            "it": "Legge i valori in tempo reale dei dispositivi Victron (Instant Readout via Bluetooth), con un proprio controller Bluetooth o tramite l'adattatore ble-gateway",
-            "es": "Lee los valores en tiempo real de los dispositivos Victron (Instant Readout por Bluetooth), con un controlador Bluetooth propio o a través del adaptador ble-gateway",
-            "pl": "Odczytuje bieżące wartości urządzeń Victron (Instant Readout przez Bluetooth) za pomocą własnego kontrolera Bluetooth lub przez adapter ble-gateway",
-            "uk": "Зчитує поточні значення пристроїв Victron (Instant Readout через Bluetooth) власним Bluetooth-контролером або через адаптер ble-gateway",
-            "zh-cn": "通过自带的蓝牙控制器或 ble-gateway 适配器读取 Victron 设备的实时数值（蓝牙 Instant Readout）"
-        },
-        "authors": [
-            "bluefox <dogafox@gmail.com>"
-        ],
-        "keywords": [
-            "victron",
-            "ble",
-            "bluetooth",
-            "instant readout",
-            "smartsolar",
-            "smartshunt",
-            "mppt",
-            "battery"
-        ],
-        "licenseInformation": {
-            "type": "free",
-            "license": "MIT"
-        },
-        "platform": "Javascript/Node.js",
-        "icon": "victron-ble.png",
-        "enabled": true,
-        "extIcon": "https://raw.githubusercontent.com/ioBroker/ioBroker.victron-ble/main/admin/victron-ble.png",
-        "readme": "https://github.com/ioBroker/ioBroker.victron-ble/blob/main/README.md",
-        "loglevel": "info",
-        "mode": "daemon",
-        "type": "energy",
-        "adminUI": {
-            "config": "json"
-        },
-        "compact": true,
-        "messagebox": true,
-        "tier": 3,
-        "dependencies": [
-            {
-                "js-controller": ">=6.0.11"
-            }
-        ],
-        "globalDependencies": [
-            {
-                "admin": ">=8.3.10"
-            }
-        ],
-        "connectionType": "local",
-        "dataSource": "push",
-        "osDependencies": {
-            "linux": [
-                "bluez",
-                "libbluetooth-dev"
-            ]
-        },
-        "declareUsedResources": true,
-        "supportedMessages": {
-            "deviceManager": true
-        }
+  "common": {
+    "name": "victron-ble",
+    "version": "0.1.1",
+    "news": {
+      "0.1.1": {
+        "en": "The repository URL in `package.json` has the form npm expects (`git+https://...git`)",
+        "de": "Die Repository-URL in `package.json` hat die Form npm erwartet (`git+ https://...git `)",
+        "ru": "URL-адрес репозитория в `package.json` имеет вид, ожидаемый npm (`git+ https://...git `)",
+        "pt": "O URL do repositório em `package.json` é npm expects (`git+ https://...git `)",
+        "nl": "De URL van de repository in `package.json` heeft de vorm die npm verwacht (`git+ https://...git `)",
+        "fr": "L'URL du dépôt dans « package.json » est de la forme attendue par npm (`git+ https://...git `)",
+        "it": "L'URL del repository in package.json è npm expects (git+ https://...git)",
+        "es": "La URL del repositorio de `package.json es npm expects (`git+ https://...git `)",
+        "pl": "Adres URL repozytorium w `package.json` ma formę oczekiwania npm (`git+ https://...git `)",
+        "uk": "URL-адреса сховища в `package.json` має форму, яку npm очікує (`git+ https://...git `)",
+        "zh-cn": "`package.json` 中的存储库 URL 的格式为 npm 期望的格式（`git+ https://...git `）"
+      },
+      "0.1.0": {
+        "en": "Initial release",
+        "de": "Erste Version",
+        "ru": "Первоначальный релиз",
+        "pt": "Versão inicial",
+        "nl": "Eerste uitgave",
+        "fr": "Première sortie",
+        "it": "Prima versione",
+        "es": "Versión inicial",
+        "pl": "Pierwsze wydanie",
+        "uk": "Початковий випуск",
+        "zh-cn": "初始版本"
+      }
     },
-    "native": {
-        "source": "direct",
-        "hciDevice": "",
-        "gatewayInstance": "ble-gateway.0",
-        "updateInterval": 5,
-        "devices": []
+    "titleLang": {
+      "en": "Victron via Bluetooth",
+      "de": "Victron über Bluetooth",
+      "ru": "Victron через Bluetooth",
+      "pt": "Victron via Bluetooth",
+      "nl": "Victron via Bluetooth",
+      "fr": "Victron via Bluetooth",
+      "it": "Victron via Bluetooth",
+      "es": "Victron por Bluetooth",
+      "pl": "Victron przez Bluetooth",
+      "uk": "Victron через Bluetooth",
+      "zh-cn": "通过蓝牙连接 Victron"
     },
-    "objects": [],
-    "instanceObjects": [
-        {
-            "_id": "info",
-            "type": "channel",
-            "common": {
-                "name": "Information"
-            },
-            "native": {}
-        },
-        {
-            "_id": "info.connection",
-            "type": "state",
-            "common": {
-                "role": "indicator.connected",
-                "name": "Receiving Bluetooth advertisements",
-                "type": "boolean",
-                "read": true,
-                "write": false,
-                "def": false
-            },
-            "native": {}
-        }
-    ]
+    "desc": {
+      "en": "Reads the live values of Victron devices (Instant Readout via Bluetooth), with an own Bluetooth controller or through the ble-gateway adapter",
+      "de": "Liest die Live-Werte von Victron-Geräten (Instant Readout über Bluetooth), mit einem eigenen Bluetooth-Controller oder über den Adapter ble-gateway",
+      "ru": "Считывает текущие значения устройств Victron (Instant Readout по Bluetooth) через собственный Bluetooth-контроллер или через адаптер ble-gateway",
+      "pt": "Lê os valores em tempo real de dispositivos Victron (Instant Readout via Bluetooth), com um controlador Bluetooth próprio ou através do adaptador ble-gateway",
+      "nl": "Leest de actuele waarden van Victron-apparaten (Instant Readout via Bluetooth), met een eigen Bluetooth-controller of via de adapter ble-gateway",
+      "fr": "Lit les valeurs en direct des appareils Victron (Instant Readout via Bluetooth), avec un contrôleur Bluetooth propre ou via l'adaptateur ble-gateway",
+      "it": "Legge i valori in tempo reale dei dispositivi Victron (Instant Readout via Bluetooth), con un proprio controller Bluetooth o tramite l'adattatore ble-gateway",
+      "es": "Lee los valores en tiempo real de los dispositivos Victron (Instant Readout por Bluetooth), con un controlador Bluetooth propio o a través del adaptador ble-gateway",
+      "pl": "Odczytuje bieżące wartości urządzeń Victron (Instant Readout przez Bluetooth) za pomocą własnego kontrolera Bluetooth lub przez adapter ble-gateway",
+      "uk": "Зчитує поточні значення пристроїв Victron (Instant Readout через Bluetooth) власним Bluetooth-контролером або через адаптер ble-gateway",
+      "zh-cn": "通过自带的蓝牙控制器或 ble-gateway 适配器读取 Victron 设备的实时数值（蓝牙 Instant Readout）"
+    },
+    "authors": [
+      "bluefox <dogafox@gmail.com>"
+    ],
+    "keywords": [
+      "victron",
+      "ble",
+      "bluetooth",
+      "instant readout",
+      "smartsolar",
+      "smartshunt",
+      "mppt",
+      "battery"
+    ],
+    "licenseInformation": {
+      "type": "free",
+      "license": "MIT"
+    },
+    "platform": "Javascript/Node.js",
+    "icon": "victron-ble.png",
+    "enabled": true,
+    "extIcon": "https://raw.githubusercontent.com/ioBroker/ioBroker.victron-ble/main/admin/victron-ble.png",
+    "readme": "https://github.com/ioBroker/ioBroker.victron-ble/blob/main/README.md",
+    "loglevel": "info",
+    "mode": "daemon",
+    "type": "energy",
+    "adminUI": {
+      "config": "json"
+    },
+    "compact": true,
+    "messagebox": true,
+    "tier": 3,
+    "dependencies": [
+      {
+        "js-controller": ">=6.0.11"
+      }
+    ],
+    "globalDependencies": [
+      {
+        "admin": ">=8.3.10"
+      }
+    ],
+    "connectionType": "local",
+    "dataSource": "push",
+    "osDependencies": {
+      "linux": [
+        "bluez",
+        "libbluetooth-dev"
+      ]
+    },
+    "declareUsedResources": true,
+    "supportedMessages": {
+      "deviceManager": true
+    }
+  },
+  "native": {
+    "source": "direct",
+    "hciDevice": "",
+    "gatewayInstance": "ble-gateway.0",
+    "updateInterval": 5,
+    "devices": []
+  },
+  "objects": [],
+  "instanceObjects": [
+    {
+      "_id": "info",
+      "type": "channel",
+      "common": {
+        "name": "Information"
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.connection",
+      "type": "state",
+      "common": {
+        "role": "indicator.connected",
+        "name": "Receiving Bluetooth advertisements",
+        "type": "boolean",
+        "read": true,
+        "write": false,
+        "def": false
+      },
+      "native": {}
+    }
+  ]
 }

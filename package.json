@@ -1,6 +1,6 @@
 {
   "name": "iobroker.victron-ble",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Reads the live values of Victron devices (Instant Readout via Bluetooth), with an own Bluetooth controller or through the ble-gateway adapter",
   "author": {
     "name": "bluefox",
