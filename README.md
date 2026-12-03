@@ -99,7 +99,7 @@ Keshav Varma (public domain), which is also the source of the test data.
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.1.2 (2026-12-03)
 * (@GermanBluefox) The instance settings have tabs: first the settings with the device search, then the device manager
 
 ### 0.1.1 (2026-12-02)

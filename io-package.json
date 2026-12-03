@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "victron-ble",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "news": {
+      "0.1.2": {
+        "en": "The instance settings have tabs: first the settings with the device search, then the device manager",
+        "de": "Die Instanzeinstellungen haben Tabs: zuerst die Gerätesuche, dann den Gerätemanager",
+        "ru": "В настройках экземпляра есть вкладки: сначала настройки с поиском устройств, затем диспетчер устройств",
+        "pt": "As configurações da instância têm abas: primeiro com a busca e depois com o gerenciador.",
+        "nl": "De instantie-instellingen hebben tabbladen: eerst de instellingen met de apparaatzoekfunctie, daarna de apparaatbeheerder",
+        "fr": "Les paramètres de l'instance comportent des onglets : d'abord la recherche d'appareils, puis le gestionnaire",
+        "it": "Le impostazioni dell'istanza sono a schede: prima con Device Search, poi Device Manager",
+        "es": "La configuración de la instancia tiene pestañas: primero la de búsqueda de dispositivos y luego la del gestor",
+        "pl": "Ustawienia instancji mają zakładki: najpierw ustawienia z wyszukiwaniem urządzenia, a następnie menedżer urządzeń",
+        "uk": "У налаштуваннях екземпляра є вкладки: спочатку настройки з пошуком пристрою, потім диспетчер пристроїв",
+        "zh-cn": "实例设置有选项卡：首先是设备搜索的设置，然后是设备管理器"
+      },
       "0.1.1": {
         "en": "The repository URL in `package.json` has the form npm expects (`git+https://...git`)",
         "de": "Die Repository-URL in `package.json` hat die Form npm erwartet (`git+ https://...git `)",
