@@ -16,5 +16,7 @@
     "Enabled": "Enabled",
     "Name": "Name",
     "MAC address": "MAC address",
-    "Encryption key": "Encryption key"
+    "Encryption key": "Encryption key",
+    "Device manager": "Device manager",
+    "Main settings": "Main settings"
 }

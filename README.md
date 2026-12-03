@@ -37,10 +37,11 @@ Without a key the adapter only shows whether the device is received (`reachable`
 
 ## Device manager
 
-In the admin under *Devices* every configured device has a card with its reception, signal strength, alarm and its
-main values (state of charge, PV power, voltage, current, AC power, yield, temperature, as far as the device sends
-them). The details show all values. Devices can be searched and added there as well, and edited (name, key),
-switched off or deleted. Changes are saved in the settings of the instance, which then restarts.
+The first tab of the instance settings, and the admin under *Devices*, show a card for every configured device with
+its reception, signal strength, alarm and its main values (state of charge, PV power, voltage, current, AC power,
+yield, temperature, as far as the device sends them). The details show all values. Devices can be searched and added
+there as well, and edited (name, key), switched off or deleted. Changes are saved in the settings of the instance,
+which then restarts.
 
 ## States
 
@@ -98,6 +99,9 @@ Keshav Varma (public domain), which is also the source of the test data.
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@GermanBluefox) The device manager is the first tab of the instance settings
+
 ### 0.1.1 (2026-12-02)
 * (@GermanBluefox) The repository URL in `package.json` has the form npm expects (`git+https://...git`)
 

@@ -16,5 +16,7 @@
     "Enabled": "Ativo",
     "Name": "Nome",
     "MAC address": "Endereço MAC",
-    "Encryption key": "Chave de encriptação"
+    "Encryption key": "Chave de encriptação",
+    "Device manager": "Gestor de dispositivos",
+    "Main settings": "Definições principais"
 }

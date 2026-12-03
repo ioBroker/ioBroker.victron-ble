@@ -16,5 +16,7 @@
     "Enabled": "Actief",
     "Name": "Naam",
     "MAC address": "MAC-adres",
-    "Encryption key": "Encryptiesleutel"
+    "Encryption key": "Encryptiesleutel",
+    "Device manager": "Apparaatbeheer",
+    "Main settings": "Algemene instellingen"
 }

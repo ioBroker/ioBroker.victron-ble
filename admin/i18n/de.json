@@ -16,5 +16,7 @@
     "Enabled": "Aktiv",
     "Name": "Name",
     "MAC address": "MAC-Adresse",
-    "Encryption key": "Schlüssel"
+    "Encryption key": "Schlüssel",
+    "Device manager": "Geräteverwaltung",
+    "Main settings": "Allgemeine Einstellungen"
 }

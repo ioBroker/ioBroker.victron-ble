@@ -16,5 +16,7 @@
     "Enabled": "启用",
     "Name": "名称",
     "MAC address": "MAC 地址",
-    "Encryption key": "加密密钥"
+    "Encryption key": "加密密钥",
+    "Device manager": "设备管理器",
+    "Main settings": "主要设置"
 }

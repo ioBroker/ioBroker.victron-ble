@@ -16,5 +16,7 @@
     "Enabled": "Включено",
     "Name": "Имя",
     "MAC address": "MAC-адрес",
-    "Encryption key": "Ключ шифрования"
+    "Encryption key": "Ключ шифрования",
+    "Device manager": "Диспетчер устройств",
+    "Main settings": "Основные настройки"
 }
