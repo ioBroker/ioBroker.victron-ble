@@ -100,7 +100,8 @@ Keshav Varma (public domain), which is also the source of the test data.
 	### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
-* (GermanBluefox) Updated CI configuration: tests on Windows, testing-action-check locked to major version (#2)
+* (@GermanBluefox) Updated CI configuration: tests on Windows, testing-action-check locked to major version (#2)
+* (@GermanBluefox) `@stoprocent/bluetooth-hci-socket` is an optional dependency (as in noble), `@iobroker/adapter-dev` for the translations, `@tsconfig/node22` for the type checking, CHANGELOG_OLD.md for older changelog entries
 
 ### 0.1.2 (2026-12-03)
 * (@GermanBluefox) The instance settings have tabs: first the settings with the device search, then the device manager
@@ -110,6 +111,8 @@ Keshav Varma (public domain), which is also the source of the test data.
 
 ### 0.1.0 (2026-12-02)
 * (@GermanBluefox) Initial release
+
+Older changes: [CHANGELOG_OLD.md](CHANGELOG_OLD.md)
 
 ## License
 MIT License
