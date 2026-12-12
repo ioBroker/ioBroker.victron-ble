@@ -112,7 +112,6 @@ Keshav Varma (public domain), which is also the source of the test data.
 ### 0.1.0 (2026-12-02)
 * (@GermanBluefox) Initial release
 
-
 Older changes: [CHANGELOG_OLD.md](CHANGELOG_OLD.md)
 
 ## License
