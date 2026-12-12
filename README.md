@@ -6,7 +6,7 @@
 [![Downloads](https://img.shields.io/npm/dm/iobroker.victron-ble.svg)](https://www.npmjs.com/package/iobroker.victron-ble)
 ![Test and Release](https://github.com/ioBroker/ioBroker.victron-ble/workflows/Test%20and%20Release/badge.svg)
 
-Reads the live values of Victron Energy devices over Bluetooth: SmartSolar and BlueSolar charge controllers,
+Reads the live values of [Victron Energy](https://www.victronenergy.com/) devices over Bluetooth: SmartSolar and BlueSolar charge controllers,
 SmartShunt and BMV-712, Smart Battery Sense, Orion Smart and Orion XS, Blue Smart chargers, Phoenix inverters,
 MultiPlus/Quattro (VE.Bus), Multi RS, Lynx Smart BMS, Lithium Battery Smart and Smart BatteryProtect.
 
