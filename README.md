@@ -100,7 +100,7 @@ Keshav Varma (public domain), which is also the source of the test data.
 	### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
-* (GermanBluefox) Updated CI configuration: tests on Windows, testing-action-check locked to major version (#2)
+* (@GermanBluefox) Updated CI configuration: tests on Windows, testing-action-check locked to major version (#2)
 
 ### 0.1.2 (2026-12-03)
 * (@GermanBluefox) The instance settings have tabs: first the settings with the device search, then the device manager
