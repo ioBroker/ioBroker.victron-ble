@@ -99,7 +99,7 @@ Keshav Varma (public domain), which is also the source of the test data.
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.1.3 (2026-12-12)
 * (@GermanBluefox) Updated CI configuration: tests on Windows, testing-action-check locked to major version (#2)
 * (@GermanBluefox) `@stoprocent/bluetooth-hci-socket` is an optional dependency (as in noble), `@iobroker/adapter-dev` for the translations, `@tsconfig/node22` for the type checking, CHANGELOG_OLD.md for older changelog entries
 
@@ -111,6 +111,7 @@ Keshav Varma (public domain), which is also the source of the test data.
 
 ### 0.1.0 (2026-12-02)
 * (@GermanBluefox) Initial release
+
 
 Older changes: [CHANGELOG_OLD.md](CHANGELOG_OLD.md)
 

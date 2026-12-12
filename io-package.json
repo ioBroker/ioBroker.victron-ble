@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "victron-ble",
-    "version": "0.1.2",
+    "version": "0.1.3",
     "news": {
+      "0.1.3": {
+        "en": "Updated CI configuration: tests on Windows, testing-action-check locked to major version (#2)\n`@stoprocent/bluetooth-hci-socket` is an optional dependency (as in noble), `@iobroker/adapter-dev` for the translations, `@tsconfig/node22` for the type checking, CHANGELOG_OLD.md for older changelog entries",
+        "de": "CI-Konfiguration aktualisiert: Tests unter Windows, Hauptversion gesperrt (#2)\n`@stoprocent /bluetooth-hci-socket` ist optional (wie in Noble), `@iobroker /adapter-dev` für Übersetzungen, `@tsconfig /node22` für die Typprüfung, CHANGELOG_OLD.md für ältere Changelog-Einträge",
+        "ru": "Обновленная конфигурация CI: тесты в Windows, тестирование и проверка действий заблокированы до основной версии (#2)\n`@stoprocent /bluetooth-hci-socket` — необязательная зависимость (как в noble), `@iobroker /adapter-dev` для переводов, `@tsconfig /node22` для проверки типов, Changelog_old.md для старых записей в журнале изменений",
+        "pt": "Configuração de CI atualizada: testes no Windows, versão principal (#2)\n`@stoprocent /bluetooth-hci-socket` é uma dependência opcional (como em nobre), `@iobroker /adapter-dev` para traduções, `@tsconfig /node22` para verificação de tipo, CHANGELOG_OLD.md para entradas antigas",
+        "nl": "Bijgewerkte CI-configuratie: tests op Windows, testing-actiecontrole vergrendeld naar de belangrijkste versie (#2)\n`@stoprocent /bluetooth-hci-socket` is een optionele afhankelijkheid (zoals in noble), `@iobroker /adapter-dev` voor de vertalingen, `@tsconfig /node22` voor de typecontrole, Changelog_old.md voor oudere changelog-items",
+        "fr": "Configuration CI mise à jour : tests sous Windows, testing-action-check bloqué sur la version majeure (#2)\n`@stoprocent /bluetooth-hci-socket` est une dépendance optionnelle (comme dans Noble), `@iobroker /adapter-dev` pour les traductions, `@tsconfig /node22` pour la vérification de type, CHANGELOG_OLD.md pour les anciens changelog",
+        "it": "Configurazione CI aggiornata: test su Windows, blocco alla versione principale (#2)\n@stoprocent /bluetooth-hci-socket è una dipendenza opzionale (come in noble), @iobroker /adapter-dev per le traduzioni, @tsconfig /node22 per il controllo dei tipi, changelog_old.md",
+        "es": "Configuración de CI actualizada: pruebas en Windows, prueba-acción bloqueada en la versión principal (#2)\n`@stoprocent /bluetooth-hci-socket` es una dependencia opcional (como en noble), `@iobroker /adapter-dev` para las traducciones, `@tsconfig /node22` para la comprobación de tipos, ChangeLog_old.md para las entradas antiguas",
+        "pl": "Zaktualizowana konfiguracja CI: testy w systemie Windows, testowanie akcji zablokowane do głównej wersji (#2)\n`@stoprocent /bluetooth-hci-socket` jest zależnością opcjonalną (jak w przypadku noble), `@iobroker /adapter-dev` dla tłumaczeń, `@tsconfig /node22` dla sprawdzania typu, ChangeLog_old.md dla starszych wpisów dziennika zmian",
+        "uk": "Оновлена конфігурація CI: тести на Windows, тестування-дії-перевірка заблокована до основної версії (#2)\n`@stoprocent /bluetooth-hci-socket` є необов'язковою залежністю (як у noble), `@iobroker /adapter-dev` для перекладів, `@tsconfig /node22` для перевірки типу, changelog_old.md для старих записів журналу змін",
+        "zh-cn": "更新了 CI 配置：在 Windows 上进行测试，测试操作检查锁定到主要版本 (#2)\n`@stoprocent /bluetooth-hci-socket` 是一个可选依赖项（如在 noble 中一样），`@iobroker /adapter-dev` 用于翻译，`@tsconfig /node22` 用于类型检查，ChangeLog_old.md 用于较旧的变更日志条目"
+      },
       "0.1.2": {
         "en": "The instance settings have tabs: first the settings with the device search, then the device manager",
         "de": "Die Instanzeinstellungen haben Tabs: zuerst die Gerätesuche, dann den Gerätemanager",
