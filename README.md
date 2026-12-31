@@ -35,6 +35,8 @@ or in a camper with a Raspberry Pi.
 
 Without a key the adapter only shows whether the device is received (`reachable`, `rssi`, `model`).
 
+The keys are stored encrypted in the settings of the instance.
+
 ## Device manager
 
 The tab *Device manager* of the instance settings, after *Main settings*, and the admin under *Devices* show a card
@@ -50,6 +52,7 @@ Each device gets a folder named after its MAC address (without colons) with
 | State | Meaning |
 |---|---|
 | `reachable` | Advertisements of the device are received |
+| `unreachable` | The opposite of `reachable`: no advertisements of the device are received |
 | `rssi` | Signal strength in dBm |
 | `lastSeen` | Time of the last advertisement |
 | `model` | Model, e.g. "SmartSolar MPPT 100/30" |
@@ -74,20 +77,27 @@ and the values the device sends, depending on its kind:
 | Smart BatteryProtect | `deviceState`, `outputState`, `chargerError`, `inputVoltage`, `outputVoltage`, `alarm`, `warning`, `offReason` and their texts |
 
 States, errors and modes are numbers with their names in the object (e.g. charge state 3 = "Bulk"). Values the
-device reports as "not available" are `null`. The states are updated at most every *update interval* seconds
-(default 5), and only when the value changed.
+device reports as "not available" are `null`, and so are values it no longer sends, e.g. `temperature` after the aux
+input was switched to the starter battery. The states are updated at most every *update interval* seconds (default 5,
+1 to 3600), and only when the value changed.
+
+A device that is switched off in the settings keeps its states. If a device is deleted from the settings, its states
+are deleted too, unless one of them has custom settings (e.g. of a history adapter): then a warning is logged and all
+of them stay.
 
 Not supported yet: Inverter RS and GX devices. Their advertisements are logged once as a warning; please open an
 issue with that log line.
 
 ## Requirements
 
-- With an own controller: Linux with BlueZ (`apt install bluez libbluetooth-dev`) or macOS, and access to the HCI
+- js-controller 7.0.7 or newer and admin 8.3.10 or newer.
+- With an own controller: Linux with BlueZ (`apt install bluez libbluetooth-dev`) and access to the HCI
   socket (typically root or `setcap`). A controller can be opened by only one adapter: if several adapters need
   it, use `ble-gateway`. If the controller is lost (e.g. a USB dongle that hangs and comes back as another hciX), the
-  adapter restarts itself and opens it again by its MAC address.
+  adapter restarts itself and opens it again by its MAC address. If the controller is missing at the start, the
+  adapter tries again every minute.
 - With `ble-gateway`: a running `ble-gateway` instance; this adapter then needs no Bluetooth access of its own and
-  also runs on Windows.
+  also runs on Windows and macOS.
 
 ## Credits
 
@@ -99,6 +109,16 @@ Keshav Varma (public domain), which is also the source of the test data.
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@GermanBluefox) The encryption keys of the devices are stored encrypted, existing keys are converted on the first start; js-controller 7.0.7 or newer is needed
+* (@GermanBluefox) Added the state `unreachable` (role `indicator.maintenance.unreach`), `reachable` stays
+* (@GermanBluefox) Disabled devices keep their objects, and objects of deleted devices stay if one of their states has custom settings, e.g. of a history adapter
+* (@GermanBluefox) The adapter tries again every minute if the Bluetooth controller is missing at the start
+* (@GermanBluefox) Values a device no longer sends are set to `null`; names of states changed by the user are kept; `rssi` has the role `value.rssi`
+* (@GermanBluefox) Values received while the states are written are no longer lost; the update interval is limited to 1 to 3600 s in the code too
+* (@GermanBluefox) The adapter always runs in its own process: in compact mode it could not open a lost Bluetooth controller again
+* (@GermanBluefox) Corrected the README: an own controller needs Linux, on macOS only ble-gateway can be used
+
 ### 0.1.3 (2026-12-12)
 * (@GermanBluefox) Updated CI configuration: tests on Windows, testing-action-check locked to major version (#2)
 * (@GermanBluefox) `@stoprocent/bluetooth-hci-socket` is an optional dependency (as in noble), `@iobroker/adapter-dev` for the translations, `@tsconfig/node22` for the type checking, CHANGELOG_OLD.md for older changelog entries

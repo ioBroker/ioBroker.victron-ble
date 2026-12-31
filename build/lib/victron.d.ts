@@ -53,6 +53,14 @@ export declare const BALANCER_STATES: Record<number, string>;
 export declare const METER_TYPES: Record<number, string>;
 /** Decode a decrypted record. Returns null for record types not supported (yet). */
 export declare function decodeRecord(recordType: number, productId: number, decrypted: Buffer): VictronRecord | null;
+/**
+ * A record without the values that depend on the settings of the device, e.g. `temperature` after the aux input was
+ * switched to the starter battery: set them to null, so their states do not keep the last value for ever.
+ *
+ * @param values values of the record
+ * @param known values the device has a state for
+ */
+export declare function fillMissing(values: Record<string, VictronValue>, known: ReadonlySet<string>): Record<string, VictronValue>;
 export interface ValueDefinition {
     name: string;
     type: 'number' | 'string';

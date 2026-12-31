@@ -380,6 +380,9 @@ class BleGatewayClient {
         if (id !== this.aliveId || !this.aliveKnown || this.destroyed) {
             return;
         }
+        if (state && !state.ack) {
+            return; // a command to start or stop the gateway, not its own report
+        }
         // `alive` is refreshed periodically (true → true) and deleted (null) when it expires after a crash.
         const alive = !!state?.val;
         if (alive === this.gatewayAlive) {

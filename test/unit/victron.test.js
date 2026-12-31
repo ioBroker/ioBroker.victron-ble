@@ -6,6 +6,7 @@ const {
     parseAdvertisement,
     decryptRecord,
     decodeRecord,
+    fillMissing,
     productName,
     normalizeMac,
     normalizeKey,
@@ -219,6 +220,15 @@ describe('Victron records from decrypted data', () => {
         assert.equal(decodeDecrypted(0x02, 'ffffe6040000ffff020000000080fede').temperature, null);
         // 0x7354 = 295.24 K
         assert.equal(decodeDecrypted(0x02, 'ffffe60400005473020000000080fede').temperature, 22.09);
+    });
+
+    it('battery monitor: values of the former aux input mode become null', () => {
+        const values = { voltage: 12.8, auxMode: 0, starterVoltage: 12.6 };
+        assert.deepEqual(fillMissing(values, new Set(['voltage', 'auxMode', 'temperature'])), {
+            ...values,
+            temperature: null,
+        });
+        assert.deepEqual(fillMissing(values, new Set()), values, 'no state for a value the device never sent');
     });
 
     it('battery monitor: alarm reasons as text', () => {

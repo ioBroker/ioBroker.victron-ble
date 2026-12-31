@@ -6,8 +6,11 @@
 // adapter (see lib/source.ts).
 Object.defineProperty(exports, "__esModule", { value: true });
 const adapter_core_1 = require("@iobroker/adapter-core");
+const config_1 = require("./lib/config");
 const controllers_1 = require("./lib/controllers");
+const device_keys_1 = require("./lib/device-keys");
 const DeviceManagement_1 = require("./lib/DeviceManagement");
+const object_cleanup_1 = require("./lib/object-cleanup");
 const source_1 = require("./lib/source");
 const used_resources_1 = require("./lib/used-resources");
 const victron_1 = require("./lib/victron");
@@ -15,11 +18,14 @@ const SUBSCRIPTION = 'victron';
 const DISCOVERY = 'discover';
 const DEFAULT_DISCOVERY_MS = 10_000;
 const MIN_UNREACHABLE_MS = 60_000;
+// The controller may appear later, e.g. a USB dongle that is plugged in again
+const RETRY_MS = 60_000;
 class VictronBleAdapter extends adapter_core_1.Adapter {
     source = null;
     devices = new Map();
     intervalMs = 5000;
     timer;
+    retryTimer;
     // collects all Victron devices while a discovery runs
     discovered = null;
     deviceManagement = null;
@@ -34,11 +40,11 @@ class VictronBleAdapter extends adapter_core_1.Adapter {
         this.on('unload', cb => this.onUnload(cb));
     }
     async onReady() {
+        await this.loadDeviceTable();
         // The device manager reads the configuration and the states, so it works without Bluetooth too
         this.deviceManagement = new DeviceManagement_1.VictronDeviceManagement(this);
         await this.setStateAsync('info.connection', false, true);
-        const seconds = Number(this.config.updateInterval);
-        this.intervalMs = Number.isFinite(seconds) && seconds >= 1 ? Math.round(seconds * 1000) : 5000;
+        this.intervalMs = (0, config_1.updateIntervalMs)(this.config.updateInterval);
         this.readDevices();
         await this.syncObjects();
         // info.connection: true while advertisements are received (scan running, or the gateway confirmed our subscription)
@@ -63,18 +69,41 @@ class VictronBleAdapter extends adapter_core_1.Adapter {
             }
         }
         this.timer = this.setInterval(() => this.flushAll(), this.intervalMs);
-        try {
-            await this.source.subscribe(SUBSCRIPTION, { manufacturerId: victron_1.VICTRON_MANUFACTURER_ID, macs: [...this.devices.keys()] }, packet => this.onPacket(packet));
-        }
-        catch (e) {
-            this.log.error(`Cannot receive Bluetooth advertisements: ${e instanceof Error ? e.message : String(e)}`);
+        await this.startReceiving();
+    }
+    /**
+     * Receive the advertisements of the configured devices. If the source cannot be opened, try again later.
+     *
+     * @param isRetry the error was already logged
+     */
+    async startReceiving(isRetry = false) {
+        const source = this.source;
+        if (!source) {
             return;
         }
-        this.log.info(`Listening for ${this.devices.size} Victron device(s) via ${this.source.describe()}, ` +
+        try {
+            await source.subscribe(SUBSCRIPTION, { manufacturerId: victron_1.VICTRON_MANUFACTURER_ID, macs: [...this.devices.keys()] }, packet => this.onPacket(packet));
+        }
+        catch (e) {
+            if (this.source !== source) {
+                return; // the instance stops
+            }
+            const text = `Cannot receive Bluetooth advertisements: ${e instanceof Error ? e.message : String(e)}`;
+            if (isRetry) {
+                this.log.debug(text);
+            }
+            else {
+                this.log.error(`${text} - trying again every ${RETRY_MS / 1000} s`);
+            }
+            this.retryTimer = this.setTimeout(() => void this.startReceiving(true), RETRY_MS);
+            return;
+        }
+        this.log.info(`Listening for ${this.devices.size} Victron device(s) via ${source.describe()}, ` +
             `updating every ${this.intervalMs / 1000} s`);
     }
     onUnload(cb) {
         this.clearInterval(this.timer);
+        this.clearTimeout(this.retryTimer);
         this.deviceManagement = null;
         const source = this.source;
         this.source = null;
@@ -92,6 +121,33 @@ class VictronBleAdapter extends adapter_core_1.Adapter {
         return this.source instanceof source_1.GatewaySource ? this.source.client : null;
     }
     // ---- configuration ----------------------------------------------------
+    cipher = {
+        encrypt: value => this.encrypt(value),
+        decrypt: value => this.decrypt(value),
+    };
+    /**
+     * Put the device table with readable keys into `this.config` (see lib/device-keys.ts), and encrypt keys that are
+     * still stored as plain text, once after the update. js-controller restarts the instance then.
+     */
+    async loadDeviceTable() {
+        const objId = `system.adapter.${this.namespace}`;
+        try {
+            const obj = await this.getForeignObjectAsync(objId);
+            const stored = obj?.native?.devices;
+            if (!obj || !Array.isArray(stored)) {
+                return;
+            }
+            this.config.devices = (0, device_keys_1.readDeviceTable)(stored, this.cipher);
+            if ((0, device_keys_1.hasPlainKeys)(stored, this.cipher)) {
+                this.log.info('Encrypting the stored keys of the devices. The instance restarts once');
+                obj.native.devices = (0, device_keys_1.storeDeviceTable)(this.config.devices, this.cipher);
+                await this.setForeignObjectAsync(objId, obj);
+            }
+        }
+        catch (e) {
+            this.log.warn(`Cannot read the keys of the devices: ${e instanceof Error ? e.message : String(e)}`);
+        }
+    }
     readDevices() {
         const list = Array.isArray(this.config.devices) ? this.config.devices : [];
         for (const entry of list) {
@@ -117,6 +173,7 @@ class VictronBleAdapter extends adapter_core_1.Adapter {
                 pending: null,
                 written: new Map(),
                 created: new Set(),
+                known: new Set(),
                 reachable: null,
                 warnedKey: false,
                 warnedType: false,
@@ -125,15 +182,21 @@ class VictronBleAdapter extends adapter_core_1.Adapter {
     }
     /** Create the device objects and remove those of devices no longer configured. */
     async syncObjects() {
-        const existing = await this.getDevicesAsync();
-        for (const obj of existing) {
+        const active = new Set([...this.devices.values()].map(d => d.id));
+        // Disabled devices keep their objects, and with them the history settings of the user
+        const configured = new Set((Array.isArray(this.config.devices) ? this.config.devices : [])
+            .map(d => (0, victron_1.normalizeMac)(d?.mac))
+            .filter(mac => mac)
+            .map(mac => this.deviceObjectId(mac)));
+        for (const obj of await this.getDevicesAsync()) {
             const id = obj._id.split('.').pop() || '';
-            if (![...this.devices.values()].some(d => d.id === id)) {
-                this.log.info(`Removing objects of ${id} (no longer configured)`);
-                await this.delObjectAsync(id, { recursive: true });
+            if (!active.has(id) && (configured.has(id) || !(await (0, object_cleanup_1.removeDeviceObjects)(this, id)))) {
+                await this.markNotReceived(id);
             }
         }
+        const states = await this.valueStates();
         for (const device of this.devices.values()) {
+            device.known = states.get(device.id) || new Set();
             await this.extendObjectAsync(device.id, {
                 type: 'device',
                 common: { name: device.name },
@@ -144,10 +207,15 @@ class VictronBleAdapter extends adapter_core_1.Adapter {
                 type: 'boolean',
                 role: 'indicator.reachable',
             });
+            await this.ensureState(device, 'unreachable', {
+                name: 'No advertisements received',
+                type: 'boolean',
+                role: 'indicator.maintenance.unreach',
+            });
             await this.ensureState(device, 'rssi', {
                 name: 'Signal strength',
                 type: 'number',
-                role: 'value',
+                role: 'value.rssi',
                 unit: 'dBm',
             });
             await this.ensureState(device, 'lastSeen', { name: 'Last seen', type: 'number', role: 'date' });
@@ -155,13 +223,47 @@ class VictronBleAdapter extends adapter_core_1.Adapter {
             await this.ensureState(device, 'deviceType', { name: 'Device type', type: 'string', role: 'text' });
         }
     }
+    /** The values each device has a state for, by object id of the device */
+    async valueStates() {
+        const prefix = `${this.namespace}.`;
+        const view = await this.getObjectViewAsync('system', 'state', {
+            startkey: prefix,
+            endkey: `${prefix}\u9999`,
+        });
+        const out = new Map();
+        for (const row of view.rows) {
+            const [id, key, ...rest] = row.id.slice(prefix.length).split('.');
+            if (!rest.length && victron_1.VALUE_DEFINITIONS[key]) {
+                out.set(id, (out.get(id) || new Set()).add(key));
+            }
+        }
+        return out;
+    }
+    async setReachable(id, reachable) {
+        await this.setStateAsync(`${id}.reachable`, reachable, true);
+        await this.setStateAsync(`${id}.unreachable`, !reachable, true);
+    }
+    /** Nothing is received for a device that is disabled or no longer configured, so its last status is not true any more. */
+    async markNotReceived(id) {
+        for (const [key, value] of Object.entries({ reachable: false, unreachable: true })) {
+            // The objects of older versions have no `unreachable`
+            if (await this.getObjectAsync(`${id}.${key}`)) {
+                await this.setStateChangedAsync(`${id}.${key}`, value, true);
+            }
+        }
+    }
     async ensureState(device, key, common) {
         await this.extendObjectAsync(`${device.id}.${key}`, {
             type: 'state',
             common: { read: true, write: false, ...common },
             native: {},
-        });
+        }, 
+        // The user may have renamed the state
+        { preserve: { common: ['name'] } });
         device.created.add(key);
+        if (victron_1.VALUE_DEFINITIONS[key]) {
+            device.known.add(key);
+        }
     }
     // ---- advertisements ---------------------------------------------------
     onPacket(packet) {
@@ -203,7 +305,7 @@ class VictronBleAdapter extends adapter_core_1.Adapter {
             }
             return;
         }
-        device.pending = { ...device.pending, ...record.values };
+        device.pending = { ...device.pending, ...(0, victron_1.fillMissing)(record.values, device.known) };
     }
     flushAll() {
         const now = Date.now();
@@ -215,7 +317,7 @@ class VictronBleAdapter extends adapter_core_1.Adapter {
         const reachable = device.lastSeen > 0 && now - device.lastSeen < Math.max(MIN_UNREACHABLE_MS, 3 * this.intervalMs);
         if (reachable !== device.reachable) {
             device.reachable = reachable;
-            await this.setStateAsync(`${device.id}.reachable`, reachable, true);
+            await this.setReachable(device.id, reachable);
             if (!reachable && device.lastSeen) {
                 this.log.info(`${device.name} (${device.mac}) is not received any more`);
             }
@@ -228,6 +330,8 @@ class VictronBleAdapter extends adapter_core_1.Adapter {
             rssi: device.rssi ?? null,
             lastSeen: device.lastSeen,
         };
+        // Before the first await: values received while the states are written belong to the next run
+        device.pending = null;
         if (device.productId !== undefined && device.recordType !== undefined) {
             values.model = (0, victron_1.productName)(device.productId);
             values.deviceType = (0, victron_1.recordTypeName)(device.recordType);
@@ -239,7 +343,6 @@ class VictronBleAdapter extends adapter_core_1.Adapter {
                 });
             }
         }
-        device.pending = null;
         for (const [key, value] of Object.entries(values)) {
             if (device.written.has(key) && device.written.get(key) === value) {
                 continue;
@@ -349,10 +452,8 @@ class VictronBleAdapter extends adapter_core_1.Adapter {
                 added++;
             }
         }
-        return {
-            native: { devices },
-            result: `Found ${found.length} Victron device(s), ${added} new. Enter the encryption key of each new device.`,
-        };
+        this.log.info(`Found ${found.length} Victron device(s), ${added} new. Enter the encryption key of each new device`);
+        return { native: { devices } };
     }
     /**
      * Object id of a device below the instance.
@@ -377,7 +478,7 @@ class VictronBleAdapter extends adapter_core_1.Adapter {
         if (!obj) {
             throw new Error(`Instance object ${objId} not found`);
         }
-        obj.native.devices = devices;
+        obj.native.devices = (0, device_keys_1.storeDeviceTable)(devices, this.cipher);
         // Save after the answer reached the device manager: saving restarts the instance
         this.setTimeout(() => {
             this.setForeignObject(objId, obj, err => err && this.log.error(`Cannot save the configuration: ${err}`));

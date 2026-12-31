@@ -77,7 +77,7 @@ const INDICATORS = [
     },
 ];
 /** States shown in the device section of the details, not among the values */
-const INFO_STATES = new Set(['reachable', 'rssi', 'lastSeen', 'model', 'deviceType']);
+const INFO_STATES = new Set(['reachable', 'unreachable', 'rssi', 'lastSeen', 'model', 'deviceType']);
 class VictronDeviceManagement extends dm_utils_1.DeviceManagement {
     full(relId) {
         return `${this.adapter.namespace}.${relId}`;
@@ -221,7 +221,7 @@ class VictronDeviceManagement extends dm_utils_1.DeviceManagement {
             actions,
         };
         if (!enabled) {
-            // A disabled device has no objects, so there is nothing live to bind to
+            // Nothing is received for a disabled device: its states, if it has some, only keep the last values
             info.status = 'disconnected';
             return info;
         }
@@ -270,7 +270,8 @@ class VictronDeviceManagement extends dm_utils_1.DeviceManagement {
         items._rssi = this.stateItem(`${objId}.rssi`, (0, i18n_1.t)('Signal strength'), 'dBm');
         const lastSeen = await this.adapter.getStateAsync(`${objId}.lastSeen`);
         const ts = typeof lastSeen?.val === 'number' && lastSeen.val > 0 ? lastSeen.val : 0;
-        items._lastSeen = this.staticItem((0, i18n_1.t)('Last seen'), ts ? new Date(ts).toLocaleString() : '—');
+        const systemConfig = ts ? await this.adapter.getForeignObjectAsync('system.config') : null;
+        items._lastSeen = this.staticItem((0, i18n_1.t)('Last seen'), ts ? new Date(ts).toLocaleString(systemConfig?.common.language) : '—');
         items._key = this.staticItem((0, i18n_1.t)('Encryption key'), (0, victron_1.normalizeKey)(device.key) ? (0, i18n_1.t)('Key set') : (0, i18n_1.t)('Key missing'));
         return { id: mac, schema: { type: 'panel', items } };
     }

@@ -68,6 +68,15 @@ tests.integration(path.join(__dirname, '..'), {
                 assert.equal(solar.common.name, 'Roof');
                 const reachable = await harness.objects.getObjectAsync('victron-ble.0.aabbccddee02.reachable');
                 assert.equal(reachable?.common.role, 'indicator.reachable');
+                const unreachable = await harness.objects.getObjectAsync('victron-ble.0.aabbccddee02.unreachable');
+                assert.equal(unreachable?.common.role, 'indicator.maintenance.unreach');
+            });
+
+            it('encrypted the plain-text key of the settings', async () => {
+                const instance = await harness.objects.getObjectAsync('system.adapter.victron-ble.0');
+                assert.deepEqual(instance.encryptedNative, ['devices.key']);
+                assert.match(instance.native.devices[0].key, /^\$\/aes-192-cbc:/);
+                assert.equal(instance.native.devices[1].key, '');
             });
 
             it('answers dm:instanceInfo', async () => {
