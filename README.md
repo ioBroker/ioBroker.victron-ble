@@ -109,7 +109,7 @@ Keshav Varma (public domain), which is also the source of the test data.
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.1.4 (2026-12-31)
 * (@GermanBluefox) The encryption keys of the devices are stored encrypted, existing keys are converted on the first start; js-controller 7.0.7 or newer is needed
 * (@GermanBluefox) Added the state `unreachable` (role `indicator.maintenance.unreach`), `reachable` stays
 * (@GermanBluefox) Disabled devices keep their objects, and objects of deleted devices stay if one of their states has custom settings, e.g. of a history adapter
@@ -131,6 +131,7 @@ Keshav Varma (public domain), which is also the source of the test data.
 
 ### 0.1.0 (2026-12-02)
 * (@GermanBluefox) Initial release
+
 
 Older changes: [CHANGELOG_OLD.md](CHANGELOG_OLD.md)
 
