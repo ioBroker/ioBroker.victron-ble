@@ -673,6 +673,26 @@ export function decodeRecord(recordType: number, productId: number, decrypted: B
     }
 }
 
+/**
+ * A record without the values that depend on the settings of the device, e.g. `temperature` after the aux input was
+ * switched to the starter battery: set them to null, so their states do not keep the last value for ever.
+ *
+ * @param values values of the record
+ * @param known values the device has a state for
+ */
+export function fillMissing(
+    values: Record<string, VictronValue>,
+    known: ReadonlySet<string>,
+): Record<string, VictronValue> {
+    const out = { ...values };
+    for (const key of known) {
+        if (!(key in out)) {
+            out[key] = null;
+        }
+    }
+    return out;
+}
+
 // ---- state definitions ----------------------------------------------------
 
 export interface ValueDefinition {

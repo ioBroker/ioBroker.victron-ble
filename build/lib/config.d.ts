@@ -22,3 +22,9 @@ export interface DiscoveredDevice {
     recordType: number;
     rssi: number;
 }
+/**
+ * The update interval of the settings in ms, within the limits of the settings page (1 to 3600 s).
+ *
+ * @param value update interval in seconds; the default (5 s) is used if it is not valid
+ */
+export declare function updateIntervalMs(value: unknown): number;

@@ -27,6 +27,7 @@ exports.normalizeKey = normalizeKey;
 exports.parseAdvertisement = parseAdvertisement;
 exports.decryptRecord = decryptRecord;
 exports.decodeRecord = decodeRecord;
+exports.fillMissing = fillMissing;
 const node_crypto_1 = require("node:crypto");
 const products_1 = require("./products");
 exports.VICTRON_MANUFACTURER_ID = 0x02e1;
@@ -627,6 +628,22 @@ function decodeRecord(recordType, productId, decrypted) {
         default:
             return null;
     }
+}
+/**
+ * A record without the values that depend on the settings of the device, e.g. `temperature` after the aux input was
+ * switched to the starter battery: set them to null, so their states do not keep the last value for ever.
+ *
+ * @param values values of the record
+ * @param known values the device has a state for
+ */
+function fillMissing(values, known) {
+    const out = { ...values };
+    for (const key of known) {
+        if (!(key in out)) {
+            out[key] = null;
+        }
+    }
+    return out;
 }
 const V = (name, role = 'value.voltage') => ({ name, type: 'number', role, unit: 'V' });
 const A = (name) => ({ name, type: 'number', role: 'value.current', unit: 'A' });

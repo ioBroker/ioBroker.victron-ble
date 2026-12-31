@@ -157,9 +157,10 @@ export class DirectSource implements BleSource {
             },
             this.adapter,
         );
+        // Before the wait: if the controller powers on too late, the next call only waits for it again
+        this.watchdog = this.adapter.setInterval(() => this.checkScanAlive(), SCAN_SILENCE_MS / 2);
         await this.scanner.waitPoweredOn(POWER_ON_TIMEOUT_MS);
         log.info(`Bluetooth controller hci${hci} powered on`);
-        this.watchdog = this.adapter.setInterval(() => this.checkScanAlive(), SCAN_SILENCE_MS / 2);
     }
 
     private dispatch(adv: Advertisement): void {

@@ -126,7 +126,7 @@ const INDICATORS: { id: string; states: string[]; icon: string; tooltip: ioBroke
 ];
 
 /** States shown in the device section of the details, not among the values */
-const INFO_STATES = new Set(['reachable', 'rssi', 'lastSeen', 'model', 'deviceType']);
+const INFO_STATES = new Set(['reachable', 'unreachable', 'rssi', 'lastSeen', 'model', 'deviceType']);
 
 export class VictronDeviceManagement extends DeviceManagement<VictronBleApi> {
     private full(relId: string): string {
@@ -293,7 +293,7 @@ export class VictronDeviceManagement extends DeviceManagement<VictronBleApi> {
             actions,
         };
         if (!enabled) {
-            // A disabled device has no objects, so there is nothing live to bind to
+            // Nothing is received for a disabled device: its states, if it has some, only keep the last values
             info.status = 'disconnected';
             return info;
         }
@@ -349,7 +349,11 @@ export class VictronDeviceManagement extends DeviceManagement<VictronBleApi> {
         items._rssi = this.stateItem(`${objId}.rssi`, t('Signal strength'), 'dBm');
         const lastSeen = await this.adapter.getStateAsync(`${objId}.lastSeen`);
         const ts = typeof lastSeen?.val === 'number' && lastSeen.val > 0 ? lastSeen.val : 0;
-        items._lastSeen = this.staticItem(t('Last seen'), ts ? new Date(ts).toLocaleString() : '—');
+        const systemConfig = ts ? await this.adapter.getForeignObjectAsync('system.config') : null;
+        items._lastSeen = this.staticItem(
+            t('Last seen'),
+            ts ? new Date(ts).toLocaleString(systemConfig?.common.language) : '—',
+        );
         items._key = this.staticItem(t('Encryption key'), normalizeKey(device.key) ? t('Key set') : t('Key missing'));
 
         return { id: mac, schema: { type: 'panel', items } };
