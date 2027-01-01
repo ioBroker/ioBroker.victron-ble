@@ -73,6 +73,25 @@ describe('Keys of the devices', () => {
         assert.deepEqual(storeDeviceTable(devices, cipher), foreign, 'it is not encrypted a second time');
     });
 
+    it('keeps a key encrypted with another secret, also if the decryption does not fail', () => {
+        const other = cipherWith('fedcba9876543210'.repeat(3));
+        // The padding is valid by chance one of 256 times
+        let stored;
+        let garbage;
+        for (let i = 0; i < 20_000 && garbage === undefined; i++) {
+            stored = other.encrypt(KEY);
+            try {
+                garbage = cipher.decrypt(stored);
+            } catch {
+                // the usual case
+            }
+        }
+        assert.notEqual(garbage, undefined, 'no such key found');
+        assert.notEqual(garbage, KEY);
+        assert.equal(readKey(stored, cipher), stored);
+        assert.deepEqual(storeDeviceTable(readDeviceTable([{ key: stored }], cipher), cipher), [{ key: stored }]);
+    });
+
     it('works with an old secret, which encrypts without a marker', () => {
         const old = cipherWith('Zgfr56gFe87jJOM');
         assert.equal(readKey(KEY, old), KEY);
