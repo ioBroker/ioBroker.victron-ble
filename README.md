@@ -109,6 +109,9 @@ Keshav Varma (public domain), which is also the source of the test data.
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@GermanBluefox) A key that was encrypted on another system is always kept as it is; in rare cases it was replaced by random characters
+
 ### 0.1.4 (2026-12-31)
 * (@GermanBluefox) The encryption keys of the devices are stored encrypted, existing keys are converted on the first start; js-controller 7.0.7 or newer is needed
 * (@GermanBluefox) Added the state `unreachable` (role `indicator.maintenance.unreach`), `reachable` stays
@@ -138,7 +141,7 @@ Older changes: [CHANGELOG_OLD.md](CHANGELOG_OLD.md)
 ## License
 MIT License
 
-Copyright (c) 2026 bluefox <dogafox@gmail.com>
+Copyright (c) 2026-2027 bluefox <dogafox@gmail.com>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

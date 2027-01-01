@@ -18,6 +18,11 @@ const victron_1 = require("./victron");
 /** What `encrypt()` of js-controller and admin put in front of a value */
 const ENCRYPTED_PREFIX = '$/aes-192-cbc:';
 /**
+ * Characters that nobody enters as a key. With the secret of another system the decryption usually fails, but one of
+ * 256 times the padding is valid by chance and the result is random bytes.
+ */
+const GARBAGE = /[\p{Cc}\uFFFD]/u;
+/**
  * The key as the user entered it.
  *
  * @param stored key in the instance object: encrypted, or plain text
@@ -28,11 +33,12 @@ function readKey(stored, cipher) {
         return '';
     }
     if (stored.startsWith(ENCRYPTED_PREFIX)) {
+        // Encrypted with the secret of another system: keep it, it is reported as an invalid key
         try {
-            return cipher.decrypt(stored);
+            const key = cipher.decrypt(stored);
+            return GARBAGE.test(key) ? stored : key;
         }
         catch {
-            // Encrypted with the secret of another system: keep it, it is reported as an invalid key
             return stored;
         }
     }
