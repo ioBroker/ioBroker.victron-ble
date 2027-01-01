@@ -109,7 +109,7 @@ Keshav Varma (public domain), which is also the source of the test data.
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.1.5 (2027-01-01)
 * (@GermanBluefox) A key that was encrypted on another system is always kept as it is; in rare cases it was replaced by random characters
 
 ### 0.1.4 (2026-12-31)
@@ -131,10 +131,6 @@ Keshav Varma (public domain), which is also the source of the test data.
 
 ### 0.1.1 (2026-12-02)
 * (@GermanBluefox) The repository URL in `package.json` has the form npm expects (`git+https://...git`)
-
-### 0.1.0 (2026-12-02)
-* (@GermanBluefox) Initial release
-
 
 Older changes: [CHANGELOG_OLD.md](CHANGELOG_OLD.md)
 

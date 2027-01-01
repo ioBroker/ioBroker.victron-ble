@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "victron-ble",
-    "version": "0.1.4",
+    "version": "0.1.5",
     "news": {
+      "0.1.5": {
+        "en": "A key that was encrypted on another system is always kept as it is; in rare cases it was replaced by random characters",
+        "de": "Ein auf einem anderen System verschlüsselter Schlüssel bleibt immer unverändert; in seltenen Fällen wurde er durch zufällige Zeichen ersetzt",
+        "ru": "Ключ, зашифрованный в другой системе, всегда остаётся без изменений; в редких случаях он заменялся случайными символами",
+        "pt": "Uma chave encriptada noutro sistema é sempre mantida como está; em casos raros era substituída por caracteres aleatórios",
+        "nl": "Een sleutel die op een ander systeem is versleuteld, blijft altijd ongewijzigd; in zeldzame gevallen werd hij door willekeurige tekens vervangen",
+        "fr": "Une clé chiffrée sur un autre système est toujours conservée telle quelle ; dans de rares cas, elle était remplacée par des caractères aléatoires",
+        "it": "Una chiave cifrata su un altro sistema viene sempre mantenuta così com'è; in rari casi veniva sostituita da caratteri casuali",
+        "es": "Una clave cifrada en otro sistema siempre se conserva tal cual; en casos raros se sustituía por caracteres aleatorios",
+        "pl": "Klucz zaszyfrowany w innym systemie zawsze pozostaje bez zmian; w rzadkich przypadkach był zastępowany losowymi znakami",
+        "uk": "Ключ, зашифрований в іншій системі, завжди залишається без змін; у рідкісних випадках його замінювали випадкові символи",
+        "zh-cn": "在其他系统上加密的密钥始终保持不变；在极少数情况下，它曾被随机字符替换"
+      },
       "0.1.4": {
         "en": "The encryption keys of the devices are stored encrypted, existing keys are converted on the first start; js-controller 7.0.7 or newer is needed\nAdded the state `unreachable` (role `indicator.maintenance.unreach`), `reachable` stays\nDisabled devices keep their objects, and objects of deleted devices stay if one of their states has custom settings, e.g. of a history adapter\nThe adapter tries again every minute if the Bluetooth controller is missing at the start\nValues a device no longer sends are set to `null`; names of states changed by the user are kept; `rssi` has the role `value.rssi`\nValues received while the states are written are no longer lost; the update interval is limited to 1 to 3600 s in the code too\nThe adapter always runs in its own process: in compact mode it could not open a lost Bluetooth controller again\nCorrected the README: an own controller needs Linux, on macOS only ble-gateway can be used",
         "de": "Die Schlüssel der Geräte werden verschlüsselt gespeichert, vorhandene Schlüssel werden beim ersten Start umgewandelt; js-controller 7.0.7 oder neuer ist nötig\nNeuer Zustand `unreachable` (Rolle `indicator.maintenance.unreach`), `reachable` bleibt\nDeaktivierte Geräte behalten ihre Objekte, und die Objekte gelöschter Geräte bleiben, wenn einer ihrer Zustände eigene Einstellungen hat, z. B. eines History-Adapters\nFehlt der Bluetooth-Controller beim Start, versucht es der Adapter jede Minute erneut\nWerte, die ein Gerät nicht mehr sendet, werden auf `null` gesetzt; vom Benutzer geänderte Namen von Zuständen bleiben erhalten; `rssi` hat die Rolle `value.rssi`\nWerte, die während des Schreibens der Zustände eintreffen, gehen nicht mehr verloren; das Aktualisierungsintervall ist auch im Code auf 1 bis 3600 s begrenzt\nDer Adapter läuft immer in einem eigenen Prozess: Im Kompaktmodus konnte er einen verlorenen Bluetooth-Controller nicht erneut öffnen\nREADME korrigiert: Ein eigener Controller braucht Linux, unter macOS geht nur ble-gateway",
